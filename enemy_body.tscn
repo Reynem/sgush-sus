@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://cnpkw2nppxsxk"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_7064b"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_ik04e"]
+specular_color = Color(0.9843137, 0, 0.2, 1)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_f4jum"]
+radius = 26.0
+height = 82.0
+
+[node name="EnemyBody" type="StaticBody2D" unique_id=181677873]
+physics_material_override = SubResource("PhysicsMaterial_7064b")
+
+[node name="FixedTexture" type="TextureRect" parent="." unique_id=313017822]
+modulate = Color(0.66801196, 0, 0.16813782, 1)
+z_index = 100
+offset_left = -25.0
+offset_top = -39.0
+offset_right = 25.0
+offset_bottom = 40.0
+texture = SubResource("CanvasTexture_ik04e")
+
+[node name="FixedShape" type="CollisionShape2D" parent="." unique_id=1231457795]
+z_index = 101
+shape = SubResource("CapsuleShape2D_f4jum")

@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://rx7cyw64uhpp"]
+
+[ext_resource type="PackedScene" uid="uid://d4kfbslkqa6pc" path="res://main_body.tscn" id="1_0f027"]
+[ext_resource type="PackedScene" uid="uid://cnpkw2nppxsxk" path="res://enemy_body.tscn" id="2_2c62f"]
+
+[node name="MainScene" type="Node2D" unique_id=300904558]
+
+[node name="MainBody" parent="." unique_id=145290464 instance=ExtResource("1_0f027")]
+position = Vector2(4, -8)
+
+[node name="EnemyBody" parent="." unique_id=181677873 instance=ExtResource("2_2c62f")]
+position = Vector2(-197, 0)
+
+[node name="EnemyBody2" parent="." unique_id=1412354821 instance=ExtResource("2_2c62f")]
+position = Vector2(352, 92)
+
+[node name="EnemyBody3" parent="." unique_id=1655636569 instance=ExtResource("2_2c62f")]
+position = Vector2(325, -123)
