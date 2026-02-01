@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://c722pemwfanmi"]
+
+[ext_resource type="Texture2D" uid="uid://cibqatr3v33bj" path="res://assets/images/pistol.png" id="1_heltn"]
+[ext_resource type="Script" uid="uid://br6l6iya5nje5" path="res://weapons/pistol_weapon.gd" id="1_k1ajx"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_heltn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rmlsm"]
+atlas = ExtResource("1_heltn")
+region = Rect2(0, 0, 81, 81)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oy0ac"]
+atlas = ExtResource("1_heltn")
+region = Rect2(0, 0, 81, 81)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_npvni"]
+atlas = ExtResource("1_heltn")
+region = Rect2(81, 0, 81, 81)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ox21g"]
+atlas = ExtResource("1_heltn")
+region = Rect2(0, 81, 81, 81)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_s5ohy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rmlsm")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oy0ac")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_npvni")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ox21g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oy0ac")
+}],
+"loop": false,
+"name": &"shoot",
+"speed": 5.0
+}]
+
+[node name="PistolWeapon" type="StaticBody2D" unique_id=219675980]
+script = ExtResource("1_k1ajx")
+
+[node name="FixedShape" type="CollisionShape2D" parent="." unique_id=1026598034]
+z_index = 50
+position = Vector2(20, -16)
+rotation = 1.5707964
+shape = SubResource("CircleShape2D_heltn")
+
+[node name="AnimatedSprite" type="AnimatedSprite2D" parent="." unique_id=19668594]
+scale = Vector2(1.012, 1)
+sprite_frames = SubResource("SpriteFrames_s5ohy")
+animation = &"shoot"
+frame = 1
+frame_progress = 0.7554559

@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://d4kfbslkqa6pc"]
+
+[ext_resource type="Script" uid="uid://cp5sc5dgos2gg" path="res://players/main_body.gd" id="1_wfyub"]
+[ext_resource type="Texture2D" uid="uid://bjfdyc01sara4" path="res://assets/images/cubin.png" id="2_xw672"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xw672"]
+size = Vector2(58, 61)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vnit7"]
+atlas = ExtResource("2_xw672")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_78ony"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vnit7")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="MainBody" type="CharacterBody2D" unique_id=145290464]
+motion_mode = 1
+script = ExtResource("1_wfyub")
+
+[node name="FixedShape" type="CollisionShape2D" parent="." unique_id=1515919551]
+z_index = 101
+position = Vector2(-3, -7.5)
+shape = SubResource("RectangleShape2D_xw672")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1119888104]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1705171594]
+z_index = 100
+scale = Vector2(2.82, 3)
+sprite_frames = SubResource("SpriteFrames_78ony")
